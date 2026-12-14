@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rosehip-face-butter",
+    "brand": "OILS AND BUTTERS",
+    "name": "Rose Hip Face Butter",
+    "price": 1500,
+    "priceDisplay": "Rs.1,500.00",
+    "image": "images/rosehip-face-butter.png",
+    "description": "A soft, whipped face butter made for everyday use—light on the skin but heavy on results. It melts in easily, keeping your skin hydrated, smooth, and comfortable throughout the day.",
+    "options": ["Scented", "Unscented"],
+    "ingredients": "Shea Butter, Jojoba Oil, Rose Hip Oil.",
+    "howToUse": "Apply a small amount to your face after cleansing. Massage gently and give it a few minutes to absorb into your skin. Use morning and night for best results."
+  },
+  {
+    "id": "magnesium-spray",
+    "brand": "OILS AND BUTTERS",
+    "name": "Magnesium Spray",
+    "price": 1600,
+    "priceDisplay": "Rs.1,600.00",
+    "image": "images/magnesium-spray.png",
+    "description": "Pure transdermal magnesium chloride oil formulated to ease muscle tension, support deeper sleep, and restore cellular hydration naturally.",
+    "options": ["100ml Bottle"],
+    "ingredients": "Purified Water, Pure Magnesium Chloride Brine.",
+    "howToUse": "Spray 4–6 pumps onto clean skin (arms, legs, or soles of feet) 20 minutes before bedtime and massage gently."
+  },
+  {
+    "id": "cinnamon-body-butter",
+    "brand": "OILS AND BUTTERS",
+    "name": "Cinnamon Body Butter",
+    "price": 1600,
+    "priceDisplay": "Rs.1,600.00",
+    "image": "images/cinnamon-body-butter.png",
+    "description": "Rich, deeply nourishing body butter infused with warm organic cinnamon bark oil to lock in moisture and leave dry skin velvety soft.",
+    "options": ["100g Jar"],
+    "ingredients": "Unrefined Shea Butter, Cocoa Butter, Sweet Almond Oil, Cinnamon Bark Essential Oil.",
+    "howToUse": "Warm a small scoop between your palms until melted and massage onto damp skin after showering."
+  },
+  {
+    "id": "eucalyptus-lemon-candle",
+    "brand": "OILS AND BUTTERS",
+    "name": "Eucalyptus & Lemon Candle",
+    "price": 1900,
+    "priceDisplay": "Rs.1,900.00",
+    "image": "images/eucalyptus-candle.png",
+    "description": "Hand-poured natural soy wax candle scented with crisp eucalyptus and zesty lemon essential oils for a clean, uplifting space.",
+    "options": ["Standard Jar"],
+    "ingredients": "100% Natural Soy Wax, Cotton Wick, Eucalyptus Oil, Cold-Pressed Lemon Oil.",
+    "howToUse": "Trim wick to 5mm before each burn. Allow wax to melt evenly across the surface on the first lighting."
+  },
+  {
+    "id": "tinted-lip-balm-ruby",
+    "brand": "OILS AND BUTTERS",
+    "name": "Tinted Lip Balm (Ruby)",
+    "price": 500,
+    "priceDisplay": "Rs.500.00",
+    "image": "images/mini-lip-tint.png",
+    "description": "A hydrating, dual-purpose lip and cheek tint packaged in eco-friendly kraft paper tubes for a sheer, natural ruby flush.",
+    "options": ["Ruby", "Rosewood"],
+    "ingredients": "Beeswax, Castor Oil, Shea Butter, Natural Mineral Iron Oxides.",
+    "howToUse": "Push up gently from the base and swipe onto lips or dab onto cheeks and blend with fingertips."
+  },
+  {
+    "id": "gentlemans-serum",
+    "brand": "OILS AND BUTTERS",
+    "name": "Gentleman's Serum",
+    "price": 800,
+    "priceDisplay": "Rs.800.00",
+    "image": "images/mini-gentleman-serum.png",
+    "description": "Lightweight botanical facial and beard oil crafted to soften coarse hair, soothe post-shave irritation, and balance skin tone.",
+    "options": ["Cedarwood", "Unscented"],
+    "ingredients": "Golden Jojoba Oil, Argan Oil, Vitamin E, Cedarwood Essential Oil.",
+    "howToUse": "Rub 3–4 drops between palms and press into clean face and beard daily."
+  },
+  {
+    "id": "sun-balm-maverick",
+    "brand": "OILS AND BUTTERS",
+    "name": "Sun Balm Maverick",
+    "price": 500,
+    "priceDisplay": "Rs.500.00",
+    "image": "images/mini-sun-balm.png",
+    "description": "Mineral-based reef-safe sun protection stick powered by non-nano zinc oxide and nourishing plant butters without white cast.",
+    "options": ["SPF 30 Stick"],
+    "ingredients": "Non-Nano Zinc Oxide, Coconut Oil, Shea Butter, Beeswax, Red Raspberry Seed Oil.",
+    "howToUse": "Glide generously over exposed skin 15 minutes before sun exposure. Reapply every 2 hours."
+  }
+]

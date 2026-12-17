@@ -1,0 +1,68 @@
+<% if (!locals.isHome) { %><div class="product-header-wrapper"><% } %>
+  <input type="checkbox" id="menu-toggle" class="menu-toggle-checkbox" />
+  <label
+    for="menu-toggle"
+    class="sidebar-overlay"
+    aria-label="Close menu"
+  ></label>
+
+  <aside class="mobile-sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-brand-title">OILS &amp; BUTTERS</span>
+      <label
+        for="menu-toggle"
+        class="close-sidebar-btn"
+        aria-label="Close menu"
+        >&times;</label
+      >
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/home.html" class="sidebar-link <%= locals.activePage === 'home' ? 'active' : '' %>">HOME</a>
+      <a href="/home.html#shop" class="sidebar-link">SHOP ALL</a>
+      <a href="/home.html#about" class="sidebar-link">ABOUT US</a>
+      <a href="/home.html#about" class="sidebar-link">SUSTAINABILITY</a>
+      <a href="#contact" class="sidebar-link">CONTACT</a>
+    </nav>
+  </aside>
+
+  <header class="header-overlay <%= locals.isHome ? '' : 'header-dark-nav' %>">
+    <div class="header-container container-fluid px-3 px-md-5">
+      <label
+        for="menu-toggle"
+        class="mobile-menu-icon"
+        aria-label="Toggle Navigation Menu"
+      ></label>
+      <a
+        href="/home.html"
+        class="brand-logo"
+        aria-label="Oils and Butters Homepage"
+      ></a>
+      <nav class="desktop-nav">
+        <a href="/home.html" class="nav-link <%= locals.activePage === 'home' ? 'active' : '' %>">HOME</a>
+        <a href="/home.html#shop" class="nav-link">SHOP ALL</a>
+        <a href="/home.html#about" class="nav-link">ABOUT US</a>
+        <a href="/home.html#about" class="nav-link">SUSTAINABILITY</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+      </nav>
+      <div class="header-icons">
+        <a
+          href="/home.html#shop"
+          class="icon-btn search-icon"
+          aria-label="Search"
+        ></a>
+        <button
+          type="button"
+          class="icon-btn wishlist-icon"
+          aria-label="Wishlist"
+        ></button>
+        <button
+          type="button"
+          class="icon-btn cart-icon js-open-cart"
+          aria-label="Shopping Cart"
+        >
+          <span id="cart-count" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+<% if (!locals.isHome) { %></div><% } %>

@@ -1,0 +1,12 @@
+{
+  "name": "lab-4-first-api-endpoint",
+  "version": "1.0.0",
+  "description": "Lab 4 — Minimal Express server with GET /api/products and fetch frontend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}

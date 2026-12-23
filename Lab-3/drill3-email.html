@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3 — Drill 3: Real-Time Email Validation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #faf7f2;
+        color: #1e1e1e;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2ddd5;
+        padding: 36px 32px;
+        width: 100%;
+        max-width: 440px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #666666;
+        margin-bottom: 8px;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+      label {
+        display: block;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .email-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #1e1e1e;
+        font-size: 15px;
+        outline: none;
+        transition: border-color 0.15s ease, background-color 0.15s ease;
+      }
+      .email-input.is-valid {
+        border-color: #198754;
+        background-color: #f3fbf7;
+      }
+      .email-input.is-invalid {
+        border-color: #dc3545;
+        background-color: #fff6f7;
+      }
+      .feedback {
+        min-height: 22px;
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .feedback.valid {
+        color: #198754;
+      }
+      .feedback.invalid {
+        color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">Lab 3 · Drill 3</p>
+      <h1>Real-Time Email Validator</h1>
+
+      <form id="email-form" novalidate>
+        <label for="email-input">Email Address</label>
+        <input
+          type="email"
+          id="email-input"
+          class="email-input"
+          placeholder="e.g., cainoosh@example.com"
+          autocomplete="off"
+        />
+        <p id="email-feedback" class="feedback" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script>
+      const emailForm = document.getElementById("email-form");
+      const emailInput = document.getElementById("email-input");
+      const emailFeedback = document.getElementById("email-feedback");
+
+      const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+      emailForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+
+      emailInput.addEventListener("input", () => {
+        const value = emailInput.value.trim();
+
+        if (value === "") {
+          emailInput.classList.remove("is-valid", "is-invalid");
+          emailFeedback.className = "feedback";
+          emailFeedback.textContent = "";
+          return;
+        }
+
+        if (emailRegex.test(value)) {
+          emailInput.classList.add("is-valid");
+          emailInput.classList.remove("is-invalid");
+          emailFeedback.className = "feedback valid";
+          emailFeedback.textContent = "✓ Valid email address";
+        } else {
+          emailInput.classList.add("is-invalid");
+          emailInput.classList.remove("is-valid");
+          emailFeedback.className = "feedback invalid";
+          emailFeedback.textContent =
+            "✕ Invalid email format (expected: name@domain.com)";
+        }
+      });
+    </script>
+  </body>
+</html>

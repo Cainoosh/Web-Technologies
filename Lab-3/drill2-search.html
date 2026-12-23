@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3 — Drill 2: Live Product Search</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #faf7f2;
+        color: #1e1e1e;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2ddd5;
+        padding: 36px 32px;
+        width: 100%;
+        max-width: 480px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #666666;
+        margin-bottom: 8px;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+      .search-input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #1e1e1e;
+        font-size: 15px;
+        margin-bottom: 10px;
+        outline: none;
+      }
+      .search-input:focus {
+        background-color: #faf7f2;
+      }
+      .result-meta {
+        font-size: 12px;
+        color: #666666;
+        margin-bottom: 14px;
+      }
+      .product-list {
+        list-style: none;
+        border-top: 1px solid #e2ddd5;
+      }
+      .product-list li {
+        padding: 11px 6px;
+        border-bottom: 1px solid #e2ddd5;
+        font-size: 14px;
+      }
+      .empty-state {
+        padding: 20px 6px;
+        text-align: center;
+        color: #666666;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">Lab 3 · Drill 2</p>
+      <h1>Live Product Search</h1>
+
+      <input
+        type="text"
+        id="search-box"
+        class="search-input"
+        placeholder="Type to filter 10 products (e.g., Butter, Balm, Oil)..."
+        autocomplete="off"
+      />
+      <p id="result-count" class="result-meta">Showing 10 of 10 products</p>
+
+      <ul id="product-list" class="product-list"></ul>
+    </main>
+
+    <script>
+      const products = [
+        "Rose Hip Face Butter",
+        "Magnesium Spray",
+        "Cinnamon Body Butter",
+        "Eucalyptus & Lemon Candle",
+        "Tinted Lip Balm (Ruby)",
+        "Gentleman's Serum",
+        "Sun Balm Maverick",
+        "Unscented Shea Body Butter",
+        "Botanical Underarm Deodorant",
+        "Cold-Pressed Jojoba Facial Oil",
+      ];
+
+      const searchBox = document.getElementById("search-box");
+      const productList = document.getElementById("product-list");
+      const resultCount = document.getElementById("result-count");
+
+      function renderList(items) {
+        resultCount.textContent = `Showing ${items.length} of ${products.length} products`;
+
+        if (items.length === 0) {
+          productList.innerHTML = `<li class="empty-state">No products match your search.</li>`;
+          return;
+        }
+
+        productList.innerHTML = items.map((name) => `<li>${name}</li>`).join("");
+      }
+
+      searchBox.addEventListener("input", (event) => {
+        const query = event.target.value.trim().toLowerCase();
+        const filtered = products.filter((product) =>
+          product.toLowerCase().includes(query)
+        );
+        renderList(filtered);
+      });
+
+      renderList(products);
+    </script>
+  </body>
+</html>

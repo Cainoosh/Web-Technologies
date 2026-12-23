@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 3 — Drill 1: Quantity Stepper</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #faf7f2;
+        color: #1e1e1e;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .card {
+        background: #ffffff;
+        border: 1px solid #e2ddd5;
+        padding: 36px 32px;
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #666666;
+        margin-bottom: 8px;
+      }
+      h1 {
+        font-size: 22px;
+        margin-bottom: 8px;
+      }
+      .subtitle {
+        font-size: 14px;
+        color: #666666;
+        margin-bottom: 28px;
+      }
+      .stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #1e1e1e;
+      }
+      .stepper button {
+        width: 48px;
+        height: 48px;
+        border: none;
+        background-color: #faf7f2;
+        color: #1e1e1e;
+        font-size: 22px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease, color 0.15s ease;
+      }
+      .stepper button:hover:not(:disabled) {
+        background-color: #1e1e1e;
+        color: #ffffff;
+      }
+      .stepper button:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .qty-value {
+        min-width: 72px;
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        user-select: none;
+      }
+      .hint {
+        margin-top: 18px;
+        font-size: 12px;
+        color: #666666;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Quantity Stepper</h1>
+      <p class="subtitle">Rose Hip Face Butter — Rs. 1,500.00</p>
+
+      <div class="stepper" role="group" aria-label="Quantity stepper">
+        <button type="button" id="decrease-btn" aria-label="Decrease quantity" disabled>−</button>
+        <span id="qty-display" class="qty-value" aria-live="polite">1</span>
+        <button type="button" id="increase-btn" aria-label="Increase quantity">+</button>
+      </div>
+
+      <p class="hint">Minimum allowed quantity is 1.</p>
+    </main>
+
+    <script>
+      const decreaseBtn = document.getElementById("decrease-btn");
+      const increaseBtn = document.getElementById("increase-btn");
+      const qtyDisplay = document.getElementById("qty-display");
+
+      let quantity = 1;
+
+      function updateDisplay() {
+        qtyDisplay.textContent = quantity;
+        decreaseBtn.disabled = quantity <= 1;
+      }
+
+      increaseBtn.addEventListener("click", () => {
+        quantity += 1;
+        updateDisplay();
+      });
+
+      decreaseBtn.addEventListener("click", () => {
+        if (quantity > 1) {
+          quantity -= 1;
+          updateDisplay();
+        }
+      });
+    </script>
+  </body>
+</html>

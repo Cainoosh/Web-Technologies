@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 4 — Fetching /api/products</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #faf7f2;
+        color: #1e1e1e;
+        padding: 40px 20px;
+      }
+      .container {
+        max-width: 760px;
+        margin: 0 auto;
+        background: #ffffff;
+        border: 1px solid #e2ddd5;
+        padding: 32px;
+      }
+      .header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #e2ddd5;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #666666;
+        margin-bottom: 4px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .btn {
+        background: #1e1e1e;
+        color: #ffffff;
+        border: none;
+        padding: 10px 16px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .btn:hover {
+        opacity: 0.88;
+      }
+      .status-bar {
+        font-size: 13px;
+        color: #666666;
+        margin-bottom: 18px;
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+        gap: 16px;
+        list-style: none;
+      }
+      .product-card {
+        border: 1px solid #e2ddd5;
+        background: #faf7f2;
+        padding: 18px;
+      }
+      .product-category {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #666666;
+      }
+      .product-name {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 6px 0 8px;
+      }
+      .product-price {
+        font-size: 14px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <div class="header-row">
+        <div>
+          <h1>Product Catalog</h1>
+        </div>
+      </div>
+
+      <p id="status-text" class="status-bar">Loading products from API...</p>
+      <ul id="products-container" class="product-grid"></ul>
+    </main>
+
+    <script>
+      const statusText = document.getElementById("status-text");
+      const productsContainer = document.getElementById("products-container");
+
+      const apiUrl = window.location.protocol.startsWith("http")
+        ? "/api/products"
+        : "http://localhost:3000/api/products";
+
+      async function loadProducts() {
+        statusText.textContent = `Fetching ${apiUrl}...`;
+        productsContainer.innerHTML = "";
+
+        try {
+          const response = await fetch(apiUrl);
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const products = await response.json();
+          statusText.textContent = `Loaded ${products.length} products`;
+
+          productsContainer.innerHTML = products
+            .map(
+              (product) => `
+              <li class="product-card">
+                <span class="product-category">${product.category}</span>
+                <h2 class="product-name">${product.name}</h2>
+                <p class="product-price">Rs. ${Number(product.price).toLocaleString("en-PK")}.00</p>
+              </li>
+            `
+            )
+            .join("");
+        } catch (error) {
+          statusText.textContent = `Error fetching API: ${error.message}. Make sure "node server.js" is running.`;
+        }
+      }
+
+      loadProducts();
+    </script>
+  </body>
+</html>

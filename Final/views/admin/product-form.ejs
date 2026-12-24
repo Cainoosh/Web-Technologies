@@ -1,0 +1,173 @@
+<%- include("../partials/head", { pageTitle: (isEdit ? "Edit Product" : "Add Product") + " | The Oils & Butters" }) %>
+<%- include("../partials/header", { activePage: "admin" }) %>
+
+<main class="container py-4 py-md-5 my-3">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb fs-7">
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
+      <li class="breadcrumb-item"><a href="/admin/products">Admin Dashboard</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        <%= isEdit ? "Edit Product" : "Add Product" %>
+      </li>
+    </ol>
+  </nav>
+
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <span class="product-brand d-block">ADMIN PANEL</span>
+      <h1 class="fs-3 fw-bold text-uppercase letter-spacing-1 mb-0">
+        <%= isEdit ? "Edit Product" : "Add New Product" %>
+      </h1>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <a
+        href="/admin/products"
+        class="btn btn-outline-dark rounded-0 px-3 py-2 fs-7 fw-bold text-uppercase"
+      >
+        &larr; Back to Products
+      </a>
+
+      <% if (locals.isAdmin) { %>
+        <form method="POST" action="/admin/logout" class="m-0">
+          <button
+            type="submit"
+            class="btn btn-outline-dark rounded-0 px-3 py-2 fs-7 fw-bold text-uppercase"
+          >
+            Logout
+          </button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="checkout-panel p-4 p-md-5">
+        <% if (errors && errors.length > 0) { %>
+          <div class="alert alert-danger rounded-0 fs-7" role="alert">
+            <strong class="d-block mb-1">Please fix the following errors:</strong>
+            <ul class="mb-0 ps-3">
+              <% errors.forEach((errMsg) => { %>
+                <li><%= errMsg %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% } %>
+
+        <form
+          method="POST"
+          action="<%= isEdit ? '/admin/products/' + productId : '/admin/products' %>"
+          novalidate
+        >
+          <div class="mb-3">
+            <label for="product-name" class="form-label fw-bold fs-7 uppercase-label">
+              Product Name *
+            </label>
+            <input
+              type="text"
+              id="product-name"
+              name="name"
+              value="<%= formData.name || '' %>"
+              class="form-control checkout-input"
+              placeholder="e.g., Rosehip Face Butter"
+            />
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-12 col-md-4">
+              <label for="product-price" class="form-label fw-bold fs-7 uppercase-label">
+                Price (PKR) *
+              </label>
+              <input
+                type="number"
+                step="0.01"
+                id="product-price"
+                name="price"
+                value="<%= formData.price !== undefined && formData.price !== null ? formData.price : '' %>"
+                class="form-control checkout-input"
+                placeholder="e.g., 1850"
+              />
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label for="product-category" class="form-label fw-bold fs-7 uppercase-label">
+                Category *
+              </label>
+              <select
+                id="product-category"
+                name="category"
+                class="form-select checkout-input"
+              >
+                <option value="">Select Category</option>
+                <% categories.forEach((cat) => { %>
+                  <option value="<%= cat %>" <%= formData.category === cat ? "selected" : "" %>>
+                    <%= cat %>
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <label for="product-stock" class="form-label fw-bold fs-7 uppercase-label">
+                Stock Quantity
+              </label>
+              <input
+                type="number"
+                id="product-stock"
+                name="stock"
+                value="<%= formData.stock !== undefined && formData.stock !== null ? formData.stock : '' %>"
+                class="form-control checkout-input"
+                placeholder="10"
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="product-image" class="form-label fw-bold fs-7 uppercase-label">
+              Image Path
+            </label>
+            <input
+              type="text"
+              id="product-image"
+              name="image"
+              value="<%= formData.image || '' %>"
+              class="form-control checkout-input"
+              placeholder="images/rosehip-face-butter.png"
+            />
+          </div>
+
+          <div class="mb-4">
+            <label for="product-description" class="form-label fw-bold fs-7 uppercase-label">
+              Description
+            </label>
+            <textarea
+              id="product-description"
+              name="description"
+              rows="4"
+              class="form-control checkout-input"
+              placeholder="Enter product description..."
+            ><%= formData.description || '' %></textarea>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <button
+              type="submit"
+              class="btn btn-dark px-4 py-3 fw-bold text-uppercase add-to-cart-btn"
+            >
+              <%= isEdit ? "Update Product" : "Create Product" %>
+            </button>
+            <a
+              href="/admin/products"
+              class="btn btn-outline-dark px-4 py-3 fw-bold text-uppercase rounded-0"
+            >
+              Cancel
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>

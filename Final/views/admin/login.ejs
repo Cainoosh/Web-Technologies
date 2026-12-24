@@ -1,0 +1,75 @@
+<%- include("../partials/head", { pageTitle: "Admin Login | The Oils & Butters" }) %>
+<%- include("../partials/header", { activePage: "admin" }) %>
+
+<main class="container py-4 py-md-5 my-3">
+  <nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb fs-7">
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Admin Login</li>
+    </ol>
+  </nav>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-5">
+      <div class="checkout-panel p-4 p-md-5">
+        <span class="product-brand d-block mb-1">RESTRICTED AREA</span>
+        <h1 class="fs-4 fw-bold text-uppercase letter-spacing-1 mb-2">Admin Login</h1>
+        <p class="fs-7 text-secondary mb-4">
+          Enter the administrator password to manage store inventory.
+        </p>
+
+        <% if (locals.infoMessage) { %>
+          <div class="alert alert-success rounded-0 fs-7" role="alert">
+            <%= infoMessage %>
+          </div>
+        <% } %>
+
+        <% if (locals.errorMessage) { %>
+          <div class="alert alert-danger rounded-0 fs-7" role="alert">
+            <%= errorMessage %>
+          </div>
+        <% } %>
+
+        <% if (locals.errorMessages && errorMessages.length > 0) { %>
+          <% errorMessages.forEach((msg) => { %>
+            <div class="alert alert-warning rounded-0 fs-7" role="alert">
+              <%= msg %>
+            </div>
+          <% }) %>
+        <% } %>
+
+        <form method="POST" action="/admin/login">
+          <div class="mb-4">
+            <label for="admin-password" class="form-label fw-bold fs-7 uppercase-label">
+              Admin Password
+            </label>
+            <input
+              type="password"
+              id="admin-password"
+              name="password"
+              class="form-control checkout-input"
+              placeholder="Enter admin password"
+              required
+              autofocus
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="btn btn-dark w-100 py-3 fw-bold text-uppercase add-to-cart-btn mb-3"
+          >
+            Sign In as Admin
+          </button>
+        </form>
+
+        <p class="text-center fs-7 text-secondary mb-0">
+          <a href="/" class="fw-bold text-dark text-decoration-underline">
+            &larr; Return to Storefront
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include("../partials/footer") %>

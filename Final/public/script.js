@@ -329,7 +329,7 @@ function renderCartDrawer() {
       <div class="text-center py-5">
         <p class="fw-semibold mb-1">Your cart is empty</p>
         <p class="fs-7 text-muted mb-3">Add your favorite oils or butters to get started.</p>
-        <a href="/home.html#shop" class="btn btn-dark rounded-0 px-3 py-2 fs-7 fw-bold text-uppercase">Shop Now</a>
+        <a href="/#shop" class="btn btn-dark rounded-0 px-3 py-2 fs-7 fw-bold text-uppercase">Shop Now</a>
       </div>
     `;
     return;
@@ -383,7 +383,7 @@ function renderCartDrawer() {
     .join("");
 }
 
-/* 5. Load Products from MongoDB REST API */
+/* 5. Load Products from MongoDB REST API (kept for API compatibility) */
 async function fetchProducts() {
   try {
     const response = await fetch("/api/products");
@@ -414,151 +414,7 @@ async function fetchSingleProduct(productId) {
   }
 }
 
-/* 6. Product Grid on home.ejs */
-function renderProductGrid(products) {
-  const gridContainer = document.getElementById("product-grid");
-  if (!gridContainer) return;
-
-  if (products.length === 0) {
-    gridContainer.innerHTML = `
-      <div class="col-12 text-center py-4">
-        <p class="text-muted">Unable to load products right now.</p>
-      </div>
-    `;
-    return;
-  }
-
-  gridContainer.innerHTML = products
-    .map(
-      (product) => `
-      <div class="col-12 col-sm-6 col-lg-3">
-        <article class="product-card h-100">
-          <a href="/product.html?id=${encodeURIComponent(product.id)}" class="d-block text-decoration-none">
-            <div
-              class="product-img-box"
-              style="background-image: url('${escapeHtml(product.image)}')"
-            ></div>
-          </a>
-          <div class="product-info">
-            <span class="product-brand">${escapeHtml(product.brand)}</span>
-            <h3 class="product-title">
-              <a
-                href="/product.html?id=${encodeURIComponent(product.id)}"
-                class="text-decoration-none text-dark"
-              >${escapeHtml(product.name)}</a>
-            </h3>
-            <p class="product-price">${escapeHtml(product.priceDisplay)}</p>
-            <button
-              type="button"
-              class="btn-outline mt-auto add-to-cart-grid-btn"
-              data-product-id="${escapeHtml(product.id)}"
-            >
-              ADD TO CART
-            </button>
-          </div>
-        </article>
-      </div>
-    `,
-    )
-    .join("");
-
-  if (!gridContainer.dataset.listenerBound) {
-    gridContainer.dataset.listenerBound = "true";
-    gridContainer.addEventListener("click", (event) => {
-      const btn = event.target.closest(".add-to-cart-grid-btn");
-      if (!btn) return;
-
-      const productId = btn.dataset.productId;
-      const selectedProduct = productsCatalog.find((p) => p.id === productId);
-      if (selectedProduct) {
-        const defaultOption =
-          selectedProduct.options && selectedProduct.options.length > 0
-            ? selectedProduct.options[0]
-            : "Standard";
-        addToCart(selectedProduct, defaultOption, 1);
-      }
-    });
-  }
-}
-
-/* 7. Product Detail Page (product.ejs -> GET /api/products/:id) */
-async function initProductDetailPage() {
-  const detailMain = document.getElementById("product-detail-main");
-  if (!detailMain) return;
-
-  const params = new URLSearchParams(window.location.search);
-  const requestedId = params.get("id") || "rosehip-face-butter";
-
-  const currentProduct = await fetchSingleProduct(requestedId);
-  if (!currentProduct) {
-    const titleEl = document.getElementById("product-detail-title");
-    if (titleEl) titleEl.textContent = "Product Not Found";
-    return;
-  }
-
-  document.title = `${currentProduct.name} | The Oils & Butters`;
-
-  const breadcrumbEl = document.getElementById("breadcrumb-product-name");
-  const imageEl = document.getElementById("product-detail-image");
-  const brandEl = document.getElementById("product-detail-brand");
-  const titleEl = document.getElementById("product-detail-title");
-  const priceEl = document.getElementById("product-detail-price");
-  const descEl = document.getElementById("product-detail-description");
-  const optionsEl = document.getElementById("product-options-container");
-  const ingredientsEl = document.getElementById("product-detail-ingredients");
-  const usageEl = document.getElementById("product-detail-usage");
-
-  if (breadcrumbEl) breadcrumbEl.textContent = currentProduct.name;
-  if (imageEl) {
-    imageEl.style.backgroundImage = `url('${currentProduct.image}')`;
-  }
-  if (brandEl) brandEl.textContent = currentProduct.brand;
-  if (titleEl) titleEl.textContent = currentProduct.name;
-  if (priceEl) priceEl.textContent = formatPKR(currentProduct.price);
-  if (descEl) descEl.textContent = currentProduct.description;
-  if (ingredientsEl) ingredientsEl.textContent = currentProduct.ingredients;
-  if (usageEl) usageEl.textContent = currentProduct.howToUse;
-
-  if (optionsEl && Array.isArray(currentProduct.options)) {
-    optionsEl.innerHTML = currentProduct.options
-      .map(
-        (opt, index) => `
-        <input
-          type="radio"
-          class="btn-check"
-          name="scent-option"
-          id="option-${index}"
-          value="${escapeHtml(opt)}"
-          autocomplete="off"
-          ${index === 0 ? "checked" : ""}
-        />
-        <label class="btn btn-outline-dark option-btn" for="option-${index}">
-          ${escapeHtml(opt)}
-        </label>
-      `,
-      )
-      .join("");
-  }
-
-  const addBtn = document.getElementById("detail-add-to-cart");
-  if (addBtn) {
-    addBtn.addEventListener("click", () => {
-      const checkedRadio = document.querySelector(
-        'input[name="scent-option"]:checked',
-      );
-      const selectedOption = checkedRadio ? checkedRadio.value : "Standard";
-      const qtyInput = document.getElementById("product-qty");
-      const qty = Math.max(
-        1,
-        parseInt(qtyInput ? qtyInput.value : "1", 10) || 1,
-      );
-
-      addToCart(currentProduct, selectedOption, qty);
-    });
-  }
-}
-
-/* 8. Full Cart Page (cart.ejs) */
+/* 6. Full Cart Page (cart.ejs) */
 function renderCartPage() {
   const container = document.getElementById("cart-items-container");
   if (!container) return;
@@ -591,7 +447,7 @@ function renderCartPage() {
         <p class="text-secondary fs-7 mb-4">
           Explore our handcrafted skincare oils, butters, and balms to get started.
         </p>
-        <a href="/home.html#shop" class="btn btn-dark rounded-0 px-4 py-2 fs-7 fw-bold text-uppercase">
+        <a href="/#shop" class="btn btn-dark rounded-0 px-4 py-2 fs-7 fw-bold text-uppercase">
           Browse Products
         </a>
       </div>
@@ -676,7 +532,7 @@ function initCartInteractions() {
   });
 }
 
-/* 9. Checkout Page (checkout.ejs -> Protected POST /api/orders) */
+/* 7. Checkout Page (checkout.ejs -> Protected POST /api/orders) */
 function renderCheckoutSummary() {
   const listEl = document.getElementById("checkout-items-list");
   if (!listEl) return;
@@ -882,7 +738,7 @@ function initCheckoutPage() {
             total,
           )}) has been placed.<br />
           <span class="text-muted">Order ID: <code>${escapeHtml(data.order._id)}</code></span>
-          <a href="/home.html#shop" class="fw-bold text-decoration-underline ms-2">Continue Shopping</a>
+          <a href="/#shop" class="fw-bold text-decoration-underline ms-2">Continue Shopping</a>
         `;
       }
     } catch (error) {
@@ -898,7 +754,7 @@ function initCheckoutPage() {
   });
 }
 
-/* 10. Login & Register Pages (login.ejs & register.ejs) */
+/* 8. Login & Register Pages (login.ejs & register.ejs) */
 function initLoginPage() {
   const form = document.getElementById("login-form");
   if (!form) return;
@@ -931,6 +787,19 @@ function initLoginPage() {
         return;
       }
 
+      // Redirect admin@gmail.com straight to the Admin Panel
+      if (data.redirect) {
+        if (alertBox) {
+          alertBox.className = "alert alert-success rounded-0 fs-7";
+          alertBox.textContent =
+            data.message || "Admin login successful! Redirecting...";
+        }
+        setTimeout(() => {
+          window.location.href = data.redirect;
+        }, 400);
+        return;
+      }
+
       saveAuthSession(data.token, data.user);
       if (alertBox) {
         alertBox.className = "alert alert-success rounded-0 fs-7";
@@ -938,7 +807,7 @@ function initLoginPage() {
       }
 
       const params = new URLSearchParams(window.location.search);
-      const redirectUrl = params.get("redirect") || "/home.html";
+      const redirectUrl = params.get("redirect") || "/";
       setTimeout(() => {
         window.location.href = redirectUrl;
       }, 500);
@@ -1057,7 +926,7 @@ function initRegisterPage() {
       }
 
       setTimeout(() => {
-        window.location.href = "/home.html";
+        window.location.href = "/";
       }, 500);
     } catch (error) {
       console.error("Registration request failed:", error);
@@ -1069,8 +938,8 @@ function initRegisterPage() {
   });
 }
 
-/* 11. Initialize App */
-document.addEventListener("DOMContentLoaded", async () => {
+/* 9. Initialize App */
+document.addEventListener("DOMContentLoaded", () => {
   updateAuthNavbar();
   updateCartCount();
   initCartDrawer();
@@ -1084,12 +953,52 @@ document.addEventListener("DOMContentLoaded", async () => {
   initLoginPage();
   initRegisterPage();
 
-  if (document.getElementById("product-grid")) {
-    const products = await fetchProducts();
-    renderProductGrid(products);
+  // Bind ADD TO CART buttons on server-rendered product grid (home.ejs)
+  const gridContainer = document.getElementById("product-grid");
+  if (gridContainer && !gridContainer.dataset.listenerBound) {
+    gridContainer.dataset.listenerBound = "true";
+    gridContainer.addEventListener("click", (event) => {
+      const btn = event.target.closest(".add-to-cart-grid-btn");
+      if (!btn || btn.disabled) return;
+
+      const product = {
+        id: btn.dataset.productId,
+        name: btn.dataset.productName,
+        price: Number(btn.dataset.productPrice) || 0,
+        image: btn.dataset.productImage,
+      };
+      const option = btn.dataset.productOption || "Standard";
+      addToCart(product, option, 1);
+      openCartDrawer();
+    });
   }
 
-  if (document.getElementById("product-detail-main")) {
-    await initProductDetailPage();
+  // Bind Add to Cart button on server-rendered product detail page (product.ejs)
+  const detailAddBtn = document.getElementById("detail-add-to-cart");
+  if (detailAddBtn && !detailAddBtn.dataset.listenerBound) {
+    detailAddBtn.dataset.listenerBound = "true";
+    detailAddBtn.addEventListener("click", () => {
+      if (detailAddBtn.disabled) return;
+
+      const checkedRadio = document.querySelector(
+        'input[name="scent-option"]:checked',
+      );
+      const selectedOption = checkedRadio ? checkedRadio.value : "Standard";
+      const qtyInput = document.getElementById("product-qty");
+      const qty = Math.max(
+        1,
+        parseInt(qtyInput ? qtyInput.value : "1", 10) || 1,
+      );
+
+      const product = {
+        id: detailAddBtn.dataset.productId,
+        name: detailAddBtn.dataset.productName,
+        price: Number(detailAddBtn.dataset.productPrice) || 0,
+        image: detailAddBtn.dataset.productImage,
+      };
+
+      addToCart(product, selectedOption, qty);
+      openCartDrawer();
+    });
   }
 });

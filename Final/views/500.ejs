@@ -1,0 +1,19 @@
+<%- include("partials/head", { pageTitle: "Server Error | The Oils & Butters" }) %>
+<%- include("partials/header", { activePage: "" }) %>
+
+<main class="container py-5 my-5 text-center">
+  <div class="checkout-panel p-5 mx-auto" style="max-width: 560px;">
+    <p class="product-brand mb-2">ERROR 500</p>
+    <h1 class="fs-3 fw-bold text-uppercase letter-spacing-1 mb-3">
+      Something went wrong
+    </h1>
+    <p class="fs-7 text-secondary mb-4">
+      An unexpected server error occurred. Please try again later.
+    </p>
+    <a href="/" class="btn btn-dark px-4 py-2 fw-bold text-uppercase add-to-cart-btn">
+      Back to Home
+    </a>
+  </div>
+</main>
+
+<%- include("partials/footer") %>

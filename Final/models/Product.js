@@ -4,13 +4,11 @@ const productSchema = new mongoose.Schema(
   {
     id: {
       type: String,
-      required: true,
-      unique: true,
       trim: true,
     },
     name: {
       type: String,
-      required: true,
+      required: [true, "Product name is required"],
       trim: true,
     },
     brand: {
@@ -19,20 +17,32 @@ const productSchema = new mongoose.Schema(
     },
     price: {
       type: Number,
-      required: true,
-      min: 0,
+      required: [true, "Price is required"],
+      min: [0, "Price cannot be negative"],
     },
     priceDisplay: {
       type: String,
-      required: true,
+    },
+    category: {
+      type: String,
+      required: [true, "Category is required"],
+      enum: {
+        values: ["Face Care", "Body Care", "Serums & Oils", "Balms & Tints"],
+        message: "Category must be Face Care, Body Care, Serums & Oils, or Balms & Tints",
+      },
     },
     image: {
       type: String,
-      required: true,
+      default: "/images/rosehip-face-butter.png",
     },
     description: {
       type: String,
-      required: true,
+      default: "",
+    },
+    stock: {
+      type: Number,
+      min: [0, "Stock cannot be negative"],
+      default: 10,
     },
     options: {
       type: [String],

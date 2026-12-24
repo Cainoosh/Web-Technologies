@@ -4,7 +4,8 @@ const Product = require("../models/Product");
 
 const router = express.Router();
 
-router.get("/", async (req, res, next) => {
+// GET / — Home page with all products from MongoDB (Task 3)
+router.get(["/", "/home", "/home.html"], async (req, res, next) => {
   try {
     const products = await Product.find();
     res.render("home", {
@@ -15,6 +16,7 @@ router.get("/", async (req, res, next) => {
   }
 });
 
+// GET /products/:id — Single product page with 404 handling (Task 3)
 router.get("/products/:id", async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -38,6 +40,23 @@ router.get("/products/:id", async (req, res, next) => {
   } catch (error) {
     next(error);
   }
+});
+
+// Keep Assignment 4 Cart, Checkout, Login, and Register pages working
+router.get(["/cart", "/cart.html"], (req, res) => {
+  res.render("cart");
+});
+
+router.get(["/checkout", "/checkout.html"], (req, res) => {
+  res.render("checkout");
+});
+
+router.get(["/login", "/login.html"], (req, res) => {
+  res.render("login");
+});
+
+router.get(["/register", "/register.html"], (req, res) => {
+  res.render("register");
 });
 
 module.exports = router;

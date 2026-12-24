@@ -1,13 +1,15 @@
-<%- include('partials/head', { title: 'Product Details | The Oils & Butters' }) %>
-<%- include('partials/header', { activePage: 'shop' }) %>
+<%- include("partials/head", { pageTitle: product.name + " | The Oils & Butters" }) %>
+<%- include("partials/header", { activePage: "shop" }) %>
+
+<% const imgSrc = product.image && product.image.startsWith("/") ? product.image : "/" + (product.image || "images/rosehip-face-butter.png"); %>
 
 <main class="container py-4 py-md-5 my-3" id="product-detail-main">
   <nav aria-label="breadcrumb" class="mb-4">
     <ol class="breadcrumb fs-7">
-      <li class="breadcrumb-item"><a href="/home.html">Home</a></li>
-      <li class="breadcrumb-item"><a href="/home.html#shop">Shop</a></li>
-      <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-product-name">
-        Loading...
+      <li class="breadcrumb-item"><a href="/">Home</a></li>
+      <li class="breadcrumb-item"><a href="/#shop">Shop</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        <%= product.name %>
       </li>
     </ol>
   </nav>
@@ -15,24 +17,61 @@
   <div class="row g-4 g-lg-5 align-items-start">
     <div class="col-12 col-md-6">
       <div class="product-gallery-card">
-        <div id="product-detail-image" class="product-img-box detail-large-image"></div>
+        <div
+          id="product-detail-image"
+          class="product-img-box detail-large-image"
+          style="background-image: url('<%= imgSrc %>')"
+        ></div>
       </div>
     </div>
 
     <div class="col-12 col-md-6">
       <div class="product-detail-box ps-lg-3">
-        <span class="product-brand" id="product-detail-brand">OILS AND BUTTERS</span>
-        <h1 class="product-detail-title mt-1 mb-2" id="product-detail-title">Loading Product...</h1>
-        <div class="d-flex align-items-baseline mb-3">
-          <span class="product-detail-price fs-3 fw-bold" id="product-detail-price">Rs.0.00</span>
+        <span class="product-brand" id="product-detail-brand">
+          <%= product.brand || "OILS AND BUTTERS" %> &bull; <%= product.category %>
+        </span>
+        <h1 class="product-detail-title mt-1 mb-2" id="product-detail-title">
+          <%= product.name %>
+        </h1>
+
+        <div class="d-flex align-items-baseline mb-2">
+          <span class="product-detail-price fs-3 fw-bold" id="product-detail-price">
+            Rs.<%= Number(product.price).toFixed(2) %>
+          </span>
           <span class="text-muted fs-7 ms-2">Tax included.</span>
         </div>
 
-        <p class="product-description text-secondary mb-4 fs-6" id="product-detail-description"></p>
+        <div class="mb-3">
+          <% if (product.stock > 0) { %>
+            <span class="badge bg-success text-uppercase px-3 py-2">In stock</span>
+          <% } else { %>
+            <span class="badge bg-danger text-uppercase px-3 py-2">Out of stock</span>
+          <% } %>
+        </div>
+
+        <p class="product-description text-secondary mb-4 fs-6" id="product-detail-description">
+          <%= product.description || "Handcrafted natural skincare formulated with pure botanical oils and raw butters." %>
+        </p>
 
         <div class="mb-4">
           <label class="form-label fw-bold fs-7 uppercase-label d-block">Option</label>
-          <div class="btn-group" role="group" aria-label="Product option selection" id="product-options-container"></div>
+          <div class="btn-group" role="group" aria-label="Product option selection" id="product-options-container">
+            <% const opts = (product.options && product.options.length > 0) ? product.options : ["Standard"]; %>
+            <% opts.forEach((opt, idx) => { %>
+              <input
+                type="radio"
+                class="btn-check"
+                name="scent-option"
+                id="option-<%= idx %>"
+                value="<%= opt %>"
+                autocomplete="off"
+                <%= idx === 0 ? "checked" : "" %>
+              />
+              <label class="btn btn-outline-dark option-btn" for="option-<%= idx %>">
+                <%= opt %>
+              </label>
+            <% }) %>
+          </div>
         </div>
 
         <div class="mb-4">
@@ -52,18 +91,27 @@
           type="button"
           id="detail-add-to-cart"
           class="btn btn-dark w-100 py-3 fw-bold text-uppercase add-to-cart-btn mb-4"
+          data-product-id="<%= product._id %>"
+          data-product-name="<%= product.name %>"
+          data-product-price="<%= product.price %>"
+          data-product-image="<%= imgSrc %>"
+          <%= product.stock === 0 ? "disabled" : "" %>
         >
-          Add to Cart
+          <%= product.stock === 0 ? "Out of Stock" : "Add to Cart" %>
         </button>
 
         <div class="product-highlights border-top pt-4">
           <div class="mb-3">
             <h6 class="fw-bold fs-7 mb-1 text-uppercase">Ingredients</h6>
-            <p class="fs-7 text-secondary mb-0" id="product-detail-ingredients"></p>
+            <p class="fs-7 text-secondary mb-0" id="product-detail-ingredients">
+              <%= product.ingredients || "100% Pure Cold-Pressed Botanical Oils & Unrefined Butters." %>
+            </p>
           </div>
           <div>
             <h6 class="fw-bold fs-7 mb-1 text-uppercase">How To Use</h6>
-            <p class="fs-7 text-secondary mb-0" id="product-detail-usage"></p>
+            <p class="fs-7 text-secondary mb-0" id="product-detail-usage">
+              <%= product.howToUse || "Apply a small amount to clean skin and massage gently until absorbed." %>
+            </p>
           </div>
         </div>
       </div>
@@ -71,4 +119,4 @@
   </div>
 </main>
 
-<%- include('partials/footer') %>
+<%- include("partials/footer") %>

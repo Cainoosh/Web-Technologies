@@ -17,11 +17,12 @@
       >
     </div>
     <nav class="sidebar-nav">
-      <a href="/home.html" class="sidebar-link <%= locals.activePage === 'home' ? 'active' : '' %>">HOME</a>
-      <a href="/home.html#shop" class="sidebar-link">SHOP ALL</a>
-      <a href="/home.html#about" class="sidebar-link">ABOUT US</a>
-      <a href="/home.html#about" class="sidebar-link">SUSTAINABILITY</a>
+      <a href="/" class="sidebar-link <%= locals.activePage === 'home' ? 'active' : '' %>">HOME</a>
+      <a href="/#shop" class="sidebar-link">SHOP ALL</a>
+      <a href="/#about" class="sidebar-link">ABOUT US</a>
+      <a href="/#about" class="sidebar-link">SUSTAINABILITY</a>
       <a href="#contact" class="sidebar-link">CONTACT</a>
+      <a href="/admin/login" class="sidebar-link <%= locals.activePage === 'admin' ? 'active' : '' %>">ADMIN</a>
       <a href="/login.html" id="mobile-sidebar-auth-link" class="sidebar-link <%= locals.activePage === 'login' ? 'active' : '' %>">LOGIN</a>
     </nav>
   </aside>
@@ -34,21 +35,22 @@
         aria-label="Toggle Navigation Menu"
       ></label>
       <a
-        href="/home.html"
+        href="/"
         class="brand-logo"
         aria-label="Oils and Butters Homepage"
       ></a>
       <nav class="desktop-nav">
-        <a href="/home.html" class="nav-link <%= locals.activePage === 'home' ? 'active' : '' %>">HOME</a>
-        <a href="/home.html#shop" class="nav-link">SHOP ALL</a>
-        <a href="/home.html#about" class="nav-link">ABOUT US</a>
-        <a href="/home.html#about" class="nav-link">SUSTAINABILITY</a>
+        <a href="/" class="nav-link <%= locals.activePage === 'home' ? 'active' : '' %>">HOME</a>
+        <a href="/#shop" class="nav-link">SHOP ALL</a>
+        <a href="/#about" class="nav-link">ABOUT US</a>
+        <a href="/#about" class="nav-link">SUSTAINABILITY</a>
         <a href="#contact" class="nav-link">CONTACT</a>
+        <a href="/admin/login" class="nav-link <%= locals.activePage === 'admin' ? 'active' : '' %>">ADMIN</a>
       </nav>
       <div class="header-icons">
         <span id="nav-auth-slot" class="d-inline-flex align-items-center gap-3"></span>
         <a
-          href="/home.html#shop"
+          href="/#shop"
           class="icon-btn search-icon"
           aria-label="Search"
         ></a>

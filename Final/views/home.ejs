@@ -25,6 +25,7 @@
                 style="background-image: url('<%= imgSrc %>')"
               ></div>
             </a>
+
             <div class="product-info">
               <span class="product-brand"><%= product.category %></span>
               <h3 class="product-title">
@@ -34,10 +35,18 @@
                 ><%= product.name %></a>
               </h3>
               <p class="product-price">Rs.<%= Number(product.price).toFixed(2) %></p>
-              <a
-                href="/products/<%= product._id %>"
-                class="btn-outline mt-auto"
-              >VIEW PRODUCT</a>
+              <button
+                type="button"
+                class="btn-outline mt-auto add-to-cart-grid-btn"
+                data-product-id="<%= product._id %>"
+                data-product-name="<%= product.name %>"
+                data-product-price="<%= product.price %>"
+                data-product-image="<%= imgSrc %>"
+                data-product-option="<%= (product.options && product.options[0]) || 'Standard' %>"
+                <%= product.stock === 0 ? "disabled" : "" %>
+              >
+                <%= product.stock === 0 ? "OUT OF STOCK" : "ADD TO CART" %>
+              </button>
             </div>
           </article>
         </div>
